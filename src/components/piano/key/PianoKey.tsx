@@ -3,14 +3,12 @@ import { PianoKeyProps } from '@/types/piano';
 import { usePianoKey } from '@/hooks/piano/key';
 import styles from '@/styles/Piano.module.css';
 
-export const PianoKey = memo(({ pianoKey, isActive, isRemote, onPressed, onReleased, showKeyboardMappings, style }: PianoKeyProps) => {
+export const PianoKey = memo(({ pianoKey, isActive, onPressed, onReleased, showKeyboardMappings, style }: PianoKeyProps) => {
   const { events, keyClasses, keyboardMapping } = usePianoKey(pianoKey, isActive, onPressed, onReleased, showKeyboardMappings);
-
-  const combinedClasses = `${keyClasses} ${isRemote ? styles.remoteKey : ''}`;
 
   return (
     <div
-      className={combinedClasses}
+      className={keyClasses}
       style={style}
       onMouseDown={events.handleMouseDown}
       onMouseUp={events.handleMouseUp}

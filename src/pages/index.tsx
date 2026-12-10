@@ -1,7 +1,7 @@
 import dynamic from 'next/dynamic';
 
-const Piano = dynamic(() => import('../components/piano/CollaborativePiano'), {
-  ssr: false, 
+const Piano = dynamic(() => import('../components/piano/Piano'), {
+  ssr: false,
 });
 
 export function PianoPage() {
